@@ -15,7 +15,7 @@ public class UiContainer implements UiComponent {
         Session currentSession = session;
 
         for (UiComponent component : components) {
-            component.render(currentSession);
+            currentSession = component.render(currentSession);
         }
         return currentSession;
     }
