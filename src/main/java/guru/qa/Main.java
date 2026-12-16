@@ -1,5 +1,6 @@
 package guru.qa;
 
+import guru.qa.data.NoteRepository;
 import guru.qa.data.UserRepository;
 import guru.qa.service.Session;
 import guru.qa.ui.LoginUiComponent;
@@ -13,7 +14,9 @@ public class Main {
             new LoginUiComponent(
                 new UserRepository.MockUserRepository()
             ),
-            new MainUiComponent()
+            new MainUiComponent(
+                new NoteRepository.MockNoteRepository()
+            )
         ).render(
             new Session.EmptySession()
         );
