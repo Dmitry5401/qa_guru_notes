@@ -1,16 +1,21 @@
 package guru.qa;
 
-import java.util.Scanner;
+import guru.qa.data.UserRepository;
+import guru.qa.service.Session;
+import guru.qa.ui.LoginUiComponent;
+import guru.qa.ui.MainUiComponent;
+import guru.qa.ui.UiContainer;
 
 public class Main {
     static void main() {
-        Scanner scanner = new Scanner(System.in);
-        String username = scanner.nextLine();
-        String pasasword = scanner.nextLine();
-        if(username.equals("dima") && pasasword.equals("123")){
-            System.out.println("Hi, Dima!");
-        } else {
-            System.out.println("Bad credentials :(");
-        }
+
+        new UiContainer(
+            new LoginUiComponent(
+                new UserRepository.MockUserRepository()
+            ),
+            new MainUiComponent()
+        ).render(
+            new Session.EmptySession()
+        );
     }
 }

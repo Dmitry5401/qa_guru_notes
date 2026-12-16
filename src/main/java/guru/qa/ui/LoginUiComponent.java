@@ -1,0 +1,51 @@
+package guru.qa.ui;
+
+import guru.qa.data.UserRepository;
+import guru.qa.domain.User;
+import guru.qa.service.Session;
+import guru.qa.service.UserSession;
+
+import javax.swing.*;
+import java.util.Optional;
+
+public class LoginUiComponent implements UiComponent{
+
+    private final UserRepository userRepository;
+
+    public LoginUiComponent(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public Session render(Session session) {
+        final String username = JOptionPane.showInputDialog(
+            "username: "
+        );
+        final String password = JOptionPane.showInputDialog(
+            "password: "
+        );
+
+        Optional<User> optionalUser = userRepository.findByUsername(username);
+        if(optionalUser.isEmpty()){
+            showError();
+            return render(session);
+        }
+        User fromRepository = optionalUser.get();
+        if(!fromRepository.isPasswordEquals(password)){
+            showError();
+            return render(session);
+        }
+        return new UserSession(
+            fromRepository
+        );
+    }
+
+    private void showError() {
+        JOptionPane.showMessageDialog(
+            null,
+            "Bad credentials!",
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
