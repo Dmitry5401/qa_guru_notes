@@ -34,7 +34,7 @@ public class LoginUiComponent implements UiComponent{
             return render(session);
         }
         User fromRepository = optionalUser.get();
-        if(!fromRepository.isPasswordEquals(password)){
+        if(!fromRepository.isPasswordEquals(passwordEncoder.encode(password))){
             showError();
             return render(session);
         }
