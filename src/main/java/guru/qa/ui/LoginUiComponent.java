@@ -2,6 +2,7 @@ package guru.qa.ui;
 
 import guru.qa.data.UserRepository;
 import guru.qa.domain.User;
+import guru.qa.service.PasswordEncoder;
 import guru.qa.service.Session;
 import guru.qa.service.UserSession;
 
@@ -11,9 +12,11 @@ import java.util.Optional;
 public class LoginUiComponent implements UiComponent{
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public LoginUiComponent(UserRepository userRepository) {
+    public LoginUiComponent(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
